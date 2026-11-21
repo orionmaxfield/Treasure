@@ -1,7 +1,7 @@
 # Old Wix URLs -> new site (Cloudflare Pages). 301 = permanent.
 /specialized-learning        /services/        301
 /individual-therapy          /services/        301
-/couples-therapy             /services/        301
+/couples-therapy             /couples-therapy-boise/ 301
 /family-therapy-1            /services/        301
 /team-3                      /team/            301
 /about-5-4                   /joe-arzola/      301
@@ -9,8 +9,8 @@
 /about-5-2                   /charlene-holloway/ 301
 /copy-of-joe-arzola          /katie-aston/     301
 /about-5                     /cathy-millward/  301
-/about-5-1                   /team/            301
-/copy-of-charlene-holloway   /team/            301
+/about-5-1                   /leann-vaterlaus/ 301
+/copy-of-charlene-holloway   /kaisa/           301
 /faq-s                       /faq/             301
 /insurance                   /fees/            301
 /book-online                 /contact/         301

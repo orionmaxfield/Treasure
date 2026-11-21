@@ -36,6 +36,8 @@ Static HTML site, no build step. Hosts on GitHub Pages as-is.
 
 ## Domain cutover checklist
 
+**Current checklist for the Cloudflare Pages launch: see `LAUNCH.md`** (redirect map, noindex removal list, 404 page, llms.txt). The steps below are the older GitHub Pages version.
+
 Do these in order the day treasurevalleymentalhealth.com moves to this site.
 
 1. Remove the staging noindex tag from every page: `grep -rl 'STAGING ONLY' --include=index.html . | xargs sed -i '/STAGING ONLY/d'` then commit.
