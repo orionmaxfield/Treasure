@@ -1,22 +1,46 @@
-# Old Wix URLs -> new site (Cloudflare Pages). 301 = permanent.
-/specialized-learning        /services/        301
-/individual-therapy          /services/        301
-/couples-therapy             /couples-therapy-boise/ 301
-/family-therapy-1            /services/        301
-/team-3                      /team/            301
-/about-5-4                   /joe-arzola/      301
-/about-5-3                   /jennifer-arzola/ 301
+# Old Wix URLs -> new site. Cloudflare Pages reads this file; 301 = permanent.
+# Source: every URL in the live Wix sitemap index (pages, booking-services, blog-posts,
+# blog-categories, member-profile sitemaps) plus the home-page menu, re-crawled Dec 9 2026.
+# Each old URL was opened and its <title> checked against the new page it points to.
+
+# Team (Wix "about-5-*" and "copy-of-*" pages are the individual clinician bios)
+/team-3                      /team/              301
+/about-5-4                   /joe-arzola/        301
+/about-5-3                   /jennifer-arzola/   301
 /about-5-2                   /charlene-holloway/ 301
-/copy-of-joe-arzola          /katie-aston/     301
-/about-5                     /cathy-millward/  301
-/about-5-1                   /leann-vaterlaus/ 301
-/copy-of-charlene-holloway   /kaisa/           301
-/faq-s                       /faq/             301
-/insurance                   /fees/            301
-/book-online                 /contact/         301
-/booking-calendar/*          /contact/         301
-/service-page/*              /contact/         301
-/blog                        /                 301
-/post/*                      /                 301
-/reading-materials           /                 301
-/profile/*                   /                 301
+/about-5                     /cathy-millward/    301
+/about-5-1                   /leann-vaterlaus/   301
+/copy-of-joe-arzola          /katie-aston/       301
+/copy-of-charlene-holloway   /kaisa/             301
+
+# Services
+/individual-therapy          /services/               301
+/couples-therapy             /couples-therapy-boise/  301
+/family-therapy-1            /services/               301
+/specialized-learning        /cbrs-boise/             301
+
+# Info pages
+/faq-s                       /faq/      301
+/insurance                   /fees/     301
+/reading-materials           /          301
+
+# Wix booking
+/book-online                 /contact/  301
+/booking-calendar/*          /contact/  301
+/service-page/*              /contact/  301
+
+# Wix blog (one template post, never used) and its feed
+/blog                        /  301
+/blog/*                      /  301
+/post/*                      /  301
+/blog-feed.xml               /  301
+
+# Wix member profiles (about 30 auto-created accounts, /profile/<name>/profile and /followers)
+/profile/*                   /  301
+
+# Wix sitemap files (so Search Console's old sitemap URLs land on the new one)
+/pages-sitemap.xml                         /sitemap.xml  301
+/blog-posts-sitemap.xml                    /sitemap.xml  301
+/blog-categories-sitemap.xml               /sitemap.xml  301
+/booking-services-sitemap.xml              /sitemap.xml  301
+/member-profile_p_first-chunk-sitemap.xml  /sitemap.xml  301
