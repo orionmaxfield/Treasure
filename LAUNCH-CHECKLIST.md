@@ -27,7 +27,7 @@ The 27 files (all `line 6`):
 | `adhd-therapy-boise/index.html` | `joe-arzola/index.html` |
 | `anger-management-boise/index.html` | `kaisa/index.html` |
 | `anxiety-therapy-boise/index.html` | `katie-aston/index.html` |
-| `cathy-adolph/index.html` | `leann-vaterlaus/index.html` |
+| `cathy-adolph/index.html` | |
 | `cathy-millward/index.html` | `online-therapy-idaho/index.html` |
 | `cbrs-boise/index.html` | `privacy/index.html` |
 | `charlene-holloway/index.html` | `reunification-therapy-boise/index.html` |
@@ -94,7 +94,7 @@ grep -rl 'noindex' .
 | /about-5-3 | Jennifer Arzola | /jennifer-arzola/ |
 | /about-5-2 | Charlene Holloway | /charlene-holloway/ |
 | /about-5 | Catherine Millward | /cathy-millward/ |
-| /about-5-1 | Leann Vaterlaus | /leann-vaterlaus/ |
+| /about-5-1 | (former clinician page, Dec 2026) | /team/ |
 | /copy-of-joe-arzola | Katie Aston | /katie-aston/ |
 | /copy-of-charlene-holloway | Kaisa Nalewajko | /kaisa/ |
 | /individual-therapy | Individual Therapy | /services/ |
