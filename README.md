@@ -27,7 +27,6 @@ Plain HTML site, no build step. Live at https://www.treasurevalleymentalhealth.c
 ## The form
 Both forms (home and contact) post to Formspree form `mjykvdzr`. Submissions go to the recipient set in the Formspree dashboard. To change who receives them, change it there, not in the HTML.
 - `site.js` puts the chosen therapist's name in the email subject ("Appointment request for Katie Aston (website)"), so the inbox can filter or forward by name.
-- Formspree's free plan sends to one inbox and allows 50 submissions a month.
 
 ## Photos
 See `images/README.md` for names, sizes, and credits. `images/kaisa.jpg` and `images/cathy-millward.jpg` are still missing, so those two show initials. When a photo file is missing, `site.js` shows an old Wix photo, initials, or nothing.
@@ -49,7 +48,3 @@ See `images/README.md` for names, sizes, and credits. `images/kaisa.jpg` and `im
 - An old address such as `/about-5-4` lands on the right page, and a made-up address shows the not-found page.
 - `/sitemap.xml`, `/robots.txt`, and `/llms.txt` open. `/README.md` goes to the home page.
 - Google Search Console: submit `https://www.treasurevalleymentalhealth.com/sitemap.xml` (`www`). Any "Not found" address that isn't in `_redirects` gets a new line there.
-
-## Ideas, not built
-- Google Ads landing page: copy `contact/`, strip the menu, keep the form.
-- Spanish-language page if a bilingual clinician is confirmed.
