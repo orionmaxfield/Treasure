@@ -91,6 +91,7 @@ body.home .brand span { font-size: 1.05rem; margin-top: 6px; }
 body.home .nav { justify-content: center; flex-wrap: wrap; }
 .nav { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
 .nav a { color: var(--ink); text-decoration: none; font-weight: 500; white-space: nowrap; font-size: 0.95rem; }
+.nav a.btn { color: #fff; }
 .nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--sage); text-underline-offset: 6px; text-decoration-thickness: 2px; }
 .nav-toggle {
   display: none; background: none; border: 1px solid var(--line); border-radius: 8px;
