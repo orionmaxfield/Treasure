@@ -379,7 +379,7 @@ a.row p { color: var(--ink-soft); }
   .brand span { font-size: 0.78rem; }
   .team-grid { grid-template-columns: 1fr; }
   .bio img, .bio .photo-pending { max-width: 240px; }
-  .profile-body { grid-template-columns: 1fr; }
+  .profile-body { grid-template-columns: minmax(0, 1fr); }
   .reach-grid { grid-template-columns: 1fr; gap: 32px; }
   .hero { padding: 56px 0 48px; }
   .checks { grid-template-columns: 1fr; }
@@ -388,17 +388,25 @@ a.row p { color: var(--ink-soft); }
   .bio .glance dd { margin-bottom: 10px; }
 }
 
-/* Phones only: call and request buttons stay at the bottom while people read */
+/* Large text on a small phone: long words, the name and the email wrap instead of widening the page */
+a[href^="mailto:"] { overflow-wrap: anywhere; }
+@media (max-width: 520px) { body { overflow-wrap: break-word; } h1 { overflow-wrap: anywhere; } .brand { white-space: normal; } }
+
+/* Phones only: call and request buttons stay in reach while people read.
+   Sticky, so the bar takes its own space at the end of the page and never covers the footer. */
 .phone-bar { display: none; }
 @media (max-width: 760px) {
+  html { scroll-padding-bottom: 176px; }
   .phone-bar {
-    display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    display: flex; gap: 10px; position: sticky; bottom: 0; z-index: 15;
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
     background: var(--mist); border-top: 1px solid var(--line);
   }
-  .phone-bar .btn { flex: 1 1 auto; padding: 12px 14px; text-align: center; white-space: nowrap; }
-  body:has(.phone-bar) { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .phone-bar .btn { flex: 1 1 auto; padding: 12px 14px; text-align: center; }
   /* Out of the way while someone is typing in a form or has the menu open */
   body:has(form :focus) .phone-bar, body:has(.nav.open) .phone-bar { display: none; }
 }
-@media (max-width: 350px) { .phone-bar { padding-left: 10px; padding-right: 10px; gap: 8px; } .phone-bar .btn { padding: 12px 10px; font-size: 0.92rem; } }
+@media (max-width: 359px) { .phone-bar { padding-left: 10px; padding-right: 10px; gap: 8px; } .phone-bar .btn { padding: 12px 10px; font-size: 0.92rem; } }
+/* Sideways phones and big zoom: the buttons wait at the end of the page */
+@media (max-height: 500px) { html { scroll-padding-bottom: 0; } .phone-bar { position: static; } }
+@media print { .phone-bar { display: none !important; } }

@@ -39,6 +39,7 @@ document.querySelectorAll('form[data-contact]').forEach(function (form) {
       }
     }).catch(function () {
       error.classList.add('show');
+      error.scrollIntoView({ block: 'center' });
       button.disabled = false;
       button.textContent = 'Send my request';
     });
