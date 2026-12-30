@@ -379,7 +379,7 @@ a.row p { color: var(--ink-soft); }
   .brand span { font-size: 0.78rem; }
   .team-grid { grid-template-columns: 1fr; }
   .bio img, .bio .photo-pending { max-width: 240px; }
-  .profile-body { grid-template-columns: 1fr; }
+  .profile-body { grid-template-columns: minmax(0, 1fr); }
   .reach-grid { grid-template-columns: 1fr; gap: 32px; }
   .hero { padding: 56px 0 48px; }
   .checks { grid-template-columns: 1fr; }
