@@ -20,7 +20,7 @@ function lastText(D){const w=D.createTreeWalker(D.querySelector('footer'),NodeFi
 async function one(path,[name,w,h,big]){
   const f=await load(path,w,h,big),W=f.contentWindow,D=f.contentDocument,bad=[],bar=D.querySelector(BAR),R={};
   const shown=bar&&W.getComputedStyle(bar).display!=='none';R.shown=!!shown;
-  const over=D.documentElement.scrollWidth-W.innerWidth;if(over>1)bad.push('page '+over+'px too wide');
+  const over=D.documentElement.scrollWidth-W.innerWidth;if(over>1){const o=[...D.body.querySelectorAll('*')].filter(e=>{const q=e.getBoundingClientRect();return q.width&&q.right>W.innerWidth-14&&!e.closest(BAR)&&W.getComputedStyle(e).position!=='absolute'&&![...e.children].some(k=>k.getBoundingClientRect().right>W.innerWidth-14)}).slice(0,3).map(e=>e.tagName+'.'+e.className+' '+e.textContent.trim().slice(0,30));bad.push('page '+over+'px too wide: '+o.join(' / '))}
   if(shown){
     const fixed=()=>bar.getBoundingClientRect();
     W.scrollTo(0,0);await wait(10);let r=fixed();R.h=Math.round(r.height);R.pin=r.bottom<=W.innerHeight+1;
