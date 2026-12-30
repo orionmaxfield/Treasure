@@ -46,3 +46,11 @@
 /blog-categories-sitemap.xml               /sitemap.xml  301
 /booking-services-sitemap.xml              /sitemap.xml  301
 /member-profile_p_first-chunk-sitemap.xml  /sitemap.xml  301
+
+# Internal files. Cloudflare Pages publishes everything in this folder, and it follows
+# redirects even when a file with that name exists, so visitors land on the home page instead.
+/README.md                   /  301
+/README                      /  301
+/images/README.md            /  301
+/images/README               /  301
+/build_sitemap.py            /  301
