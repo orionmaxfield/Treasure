@@ -390,13 +390,13 @@ a.row p { color: var(--ink-soft); }
 
 /* Large text on a small phone: long words, the name and the email wrap instead of widening the page */
 a[href^="mailto:"] { overflow-wrap: anywhere; }
-@media (max-width: 520px) { body { overflow-wrap: break-word; } .brand { white-space: normal; } }
+@media (max-width: 520px) { body { overflow-wrap: break-word; } h1 { overflow-wrap: anywhere; } .brand { white-space: normal; } }
 
 /* Phones only: call and request buttons stay in reach while people read.
    Sticky, so the bar takes its own space at the end of the page and never covers the footer. */
 .phone-bar { display: none; }
 @media (max-width: 760px) {
-  html { scroll-padding-bottom: 96px; }
+  html { scroll-padding-bottom: 176px; }
   .phone-bar {
     display: flex; gap: 10px; position: sticky; bottom: 0; z-index: 15;
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
