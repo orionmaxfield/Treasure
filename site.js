@@ -39,6 +39,7 @@ document.querySelectorAll('form[data-contact]').forEach(function (form) {
       }
     }).catch(function () {
       error.classList.add('show');
+      error.scrollIntoView({ block: 'center' });
       button.disabled = false;
       button.textContent = 'Send my request';
     });
@@ -78,6 +79,7 @@ document.querySelectorAll('form[data-contact]').forEach(function (form) {
   }
   document.querySelectorAll('img[data-fallback], img[data-initials], img[data-optional]').forEach(function (img) {
     img.addEventListener('error', function () { handle(img); });
-    if (img.complete && img.naturalWidth === 0) handle(img);
+    // Lazy pictures haven't started loading yet, so an empty one isn't a missing file. The error listener covers them.
+    if (img.loading !== 'lazy' && img.complete && img.naturalWidth === 0) handle(img);
   });
 })();
