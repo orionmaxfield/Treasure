@@ -387,3 +387,17 @@ a.row p { color: var(--ink-soft); }
   .bio .glance { grid-template-columns: 1fr; gap: 2px 0; }
   .bio .glance dd { margin-bottom: 10px; }
 }
+
+/* Phones only: call and request buttons stay at the bottom while people read */
+.phone-bar { display: none; }
+@media (max-width: 760px) {
+  .phone-bar {
+    display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: var(--mist); border-top: 1px solid var(--line);
+  }
+  .phone-bar .btn { flex: 1 1 auto; padding: 12px 14px; text-align: center; white-space: nowrap; }
+  body:has(.phone-bar) { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  /* Out of the way while someone is typing in a form or has the menu open */
+  body:has(form :focus) .phone-bar, body:has(.nav.open) .phone-bar { display: none; }
+}
