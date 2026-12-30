@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Phone bar test</title>
+<style>body{font:14px sans-serif;margin:8px}iframe{border:1px solid #999;background:#fff}#show{display:flex;gap:12px;align-items:flex-start}pre{white-space:pre-wrap}</style></head><body>
+<p id="done">running</p><pre id="out"></pre><div id="show"></div><div id="lab"></div>
+<script>
+const Q=new URLSearchParams(location.search),BAR='.phone-bar,.book-bar';
+const SIZES=[['320x568',320,568,1],['375x667',375,667,1],['320 big text',320,568,2],['375 big text',375,667,2],['sideways 667x375',667,375,1],['desktop 1024',1024,768,1]];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function load(path,w,h,big,el){
+  let t=await (await fetch(path+'?b='+Date.now())).text();
+  const d=new DOMParser().parseFromString(t,'text/html');
+  d.querySelectorAll('script,noscript,iframe').forEach(s=>{if(!(s.src&&/site\.js/.test(s.getAttribute('src'))))s.remove()});
+  const b=d.createElement('base');b.href=location.origin+path;d.head.prepend(b);
+  const st=d.createElement('style');st.textContent='html{scroll-behavior:auto!important}';d.head.append(st);
+  const f=document.createElement('iframe');f.width=w;f.height=h;f.srcdoc='<!doctype html>'+d.documentElement.outerHTML;(el||lab).append(f);
+  await new Promise(r=>f.onload=r);await wait(60);
+  if(big>1){const D=f.contentDocument,W=f.contentWindow,a=[...D.body.querySelectorAll('*')].map(e=>[e,parseFloat(W.getComputedStyle(e).fontSize)]);
+    a.forEach(([e,s])=>e.style.setProperty('font-size',s*big+'px','important'));await wait(40)}
+  return f}
+function lastText(D){const w=D.createTreeWalker(D.querySelector('footer'),NodeFilter.SHOW_TEXT);let m=null,n;while(n=w.nextNode())if(n.data.trim()){const r=D.createRange();r.selectNodeContents(n);const b=r.getBoundingClientRect();if(b.height&&(!m||b.bottom>m.b))m={b:b.bottom,t:n.data.trim().slice(-40)}}return m}
+async function one(path,[name,w,h,big]){
+  const f=await load(path,w,h,big),W=f.contentWindow,D=f.contentDocument,bad=[],bar=D.querySelector(BAR),R={};
+  const shown=bar&&W.getComputedStyle(bar).display!=='none';R.shown=!!shown;
+  const over=D.documentElement.scrollWidth-W.innerWidth;if(over>1)bad.push('page '+over+'px too wide');
+  if(shown){
+    const fixed=()=>bar.getBoundingClientRect();
+    W.scrollTo(0,0);await wait(10);let r=fixed();R.h=Math.round(r.height);R.pin=r.bottom<=W.innerHeight+1;
+    bar.querySelectorAll('a').forEach(a=>{const q=a.getBoundingClientRect();if(q.right>w+0.5||q.left<-0.5)bad.push('button "'+a.textContent+'" off screen');if(q.height<44)bad.push('button only '+q.height+'px high');if(a.scrollWidth>a.clientWidth+1)bad.push('words spill out of "'+a.textContent+'"')});
+    W.scrollTo(0,1e6);await wait(20);const L=lastText(D);r=fixed();if(L&&L.b>r.top+0.5&&L.b>0&&r.top<L.b&&r.bottom>L.b-1)bad.push('foot line covered by '+Math.round(L.b-r.top)+'px: '+L.t);
+    let hid=[];for(const e of D.querySelectorAll('a[href],button,input,select,textarea,summary')){if(bar.contains(e)||!e.getClientRects().length||W.getComputedStyle(e).visibility==='hidden')continue;W.scrollTo(0,0);e.focus();const q=e.getBoundingClientRect(),b=bar.getBoundingClientRect();if(W.getComputedStyle(bar).display!=='none'&&q.height&&q.top>=b.top-1&&q.top<b.bottom)hid.push((e.textContent||e.name||'').trim().slice(0,20))}
+    if(hid.length)bad.push(hid.length+' links hidden behind the bar by keyboard: '+hid.slice(0,2).join(' / '));
+    const i=D.querySelector('form input:not([type=hidden]):not(.hp)');if(i&&i.getClientRects().length){i.focus();await wait(10);if(W.getComputedStyle(bar).display!=='none')bad.push('bar stays while typing');i.blur()}
+    const m=D.querySelector('.nav-toggle,.menu-btn');if(m&&m.getClientRects().length){m.click();await wait(10);if(D.querySelector('.nav.open')&&W.getComputedStyle(bar).display!=='none')bad.push('bar stays over open menu');m.click()}
+  }
+  R.btn=bar?[...bar.querySelectorAll('a')].map(a=>a.textContent+' > '+a.getAttribute('href')).join(' | '):'none';
+  R.c=D.querySelectorAll('footer a[href="tel:988"]').length;
+  f.remove();R.bad=bad;return R}
+(async()=>{
+  if(Q.get('show')){const s=Q.get('show').split(',');for(const [w,h,b] of [[320,568,1],[375,667,1],[320,568,2]]){const f=await load(s[0],w,h,b,show);if(s[1]==='end')f.contentWindow.scrollTo(0,1e6);if(s[1]==='err'){const e=f.contentDocument.querySelector('.form-error');e.classList.add('show');e.scrollIntoView({block:'center'})}}done.textContent='shown';return}
+  const x=await (await fetch('/sitemap.xml')).text(),P=[...x.matchAll(/<loc>https?:\/\/[^\/]+([^<]*)/g)].map(m=>m[1]||'/');
+  if(Q.get('extra'))P.push(...Q.get('extra').split(','));
+  const lines=[],sum={};let fails=0;
+  for(const p of P){let first=1;for(const s of SIZES){const r=await one(p,s);if(first){lines.push(p+'  ['+r.btn+'] foot988 '+r.c);first=0}
+    const k=s[0];sum[k]=sum[k]||{shown:0,max:0,pinned:0,bad:0};sum[k].shown+=r.shown;sum[k].max=Math.max(sum[k].max,r.h||0);sum[k].pinned+=r.pin?1:0;if(r.bad.length){sum[k].bad++;fails++;lines.push('   '+k+': '+r.bad.join('; '))}}
+    done.textContent='running '+p}
+  out.textContent=P.length+' pages\n'+Object.entries(sum).map(([k,v])=>k+': bar on '+v.shown+', pinned '+v.pinned+', tallest '+v.max+'px, pages with faults '+v.bad).join('\n')+'\n'+lines.join('\n');
+  done.textContent='finished, '+fails+' faults';
+})().catch(e=>{done.textContent='error '+e.stack});
+</script></body></html>
