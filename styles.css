@@ -294,6 +294,7 @@ a.row:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
 a.row p { color: var(--ink-soft); }
 .steps { padding-left: 1.2em; margin: 0 0 20px; }
 .steps li { margin-bottom: 10px; }
+#what-happens { scroll-margin-top: 48px; } /* the heading stays clear of the fixed header */
 .link-strip { line-height: 2; }
 .link-strip a { margin-right: 6px; white-space: nowrap; }
 .tags li a { color: inherit; text-decoration: none; font-weight: 600; }
